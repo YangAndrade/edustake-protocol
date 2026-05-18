@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduStake Protocol</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Sepolia MVP</p>
+        <h1>EduStake Protocol</h1>
+      </div>
+      <button id="connectWallet" class="primary-button">Conectar MetaMask</button>
+    </header>
+
+    <main class="shell">
+      <section class="status-grid">
+        <article class="panel identity-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Carteira</p>
+              <h2>Status</h2>
+            </div>
+            <span id="networkBadge" class="badge muted">Desconectado</span>
+          </div>
+          <dl class="details">
+            <div>
+              <dt>Conta</dt>
+              <dd id="walletAddress">-</dd>
+            </div>
+            <div>
+              <dt>Saldo EDU</dt>
+              <dd id="eduBalance">-</dd>
+            </div>
+            <div>
+              <dt>Staking</dt>
+              <dd id="stakedBalance">-</dd>
+            </div>
+            <div>
+              <dt>Propostas DAO</dt>
+              <dd id="proposalCount">-</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Oráculo</p>
+              <h2>ETH/USD</h2>
+            </div>
+            <button id="refreshData" class="icon-button" title="Atualizar dados">↻</button>
+          </div>
+          <p id="ethPrice" class="metric">-</p>
+          <p class="muted-text">Preço consultado pelo contrato PriceOracleConsumer via Chainlink Data Feed.</p>
+        </article>
+      </section>
+
+      <section class="action-grid">
+        <article class="panel action-panel">
+          <div>
+            <p class="eyebrow">NFT</p>
+            <h2>Mint de conquista</h2>
+          </div>
+          <p class="muted-text">Cria um NFT ERC-721 para a carteira conectada.</p>
+          <button id="mintNft" class="secondary-button">Mintar NFT</button>
+        </article>
+
+        <article class="panel action-panel">
+          <div>
+            <p class="eyebrow">Staking</p>
+            <h2>Depositar EDU</h2>
+          </div>
+          <label class="field">
+            <span>Quantidade</span>
+            <input id="stakeAmount" type="number" min="0" step="1" value="10" />
+          </label>
+          <div class="button-row">
+            <button id="approveStake" class="secondary-button">Aprovar</button>
+            <button id="stakeTokens" class="primary-button">Fazer stake</button>
+          </div>
+        </article>
+
+        <article class="panel action-panel">
+          <div>
+            <p class="eyebrow">DAO</p>
+            <h2>Proposta e voto</h2>
+          </div>
+          <label class="field">
+            <span>Descrição</span>
+            <textarea id="proposalText" rows="3">Aumentar recompensas para alunos ativos no EduStake Protocol</textarea>
+          </label>
+          <div class="button-row">
+            <button id="createProposal" class="secondary-button">Criar proposta</button>
+            <button id="voteProposal" class="primary-button">Votar a favor</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Deploy</p>
+            <h2>Contratos na Sepolia</h2>
+          </div>
+        </div>
+        <div id="contractsList" class="contracts-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Atividade</p>
+            <h2>Log de transações</h2>
+          </div>
+          <button id="clearLog" class="ghost-button">Limpar</button>
+        </div>
+        <ol id="activityLog" class="activity-log"></ol>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
